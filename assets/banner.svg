@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" font-family="'Segoe UI', sans-serif">
+  <rect width="1280" height="400" fill="#10202e"/>
+  <path d="M700 400 1100 0h70L770 400z" fill="#19a7a0"/>
+  <path d="M790 400 1190 0h110v30L930 400z" fill="#ff6b2c"/>
+  <path d="M950 400 1300 50v26L976 400z" fill="#f4f1e8"/>
+
+  <g transform="translate(925 44) scale(2.15)">
+    <rect x="50" y="22" width="28" height="12" rx="5" fill="none" stroke="#10202e" stroke-width="14"/>
+    <path d="M26 32h76v12l-13 63H39L26 44z" fill="#10202e" stroke="#10202e" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="50" y="22" width="28" height="12" rx="5" fill="none" stroke="#f4f1e8" stroke-width="6"/>
+    <rect x="26" y="32" width="76" height="12" rx="5" fill="#f4f1e8"/>
+    <clipPath id="b"><path d="M33 50h62l-6 50a8 8 0 0 1-8 7H47a8 8 0 0 1-8-7z"/></clipPath>
+    <g clip-path="url(#b)">
+      <rect x="26" y="46" width="76" height="66" fill="#f4f1e8"/>
+      <path d="M26 98 102 60v14L26 112z" fill="#ff6b2c"/>
+      <path d="M26 82 102 44v9L26 91z" fill="#19a7a0"/>
+    </g>
+  </g>
+
+  <text x="72" y="168" font-size="76" font-weight="700" fill="#f4f1e8">Recycle Bin Tray</text>
+  <text x="76" y="222" font-size="29" fill="#a9bccb">The Windows Recycle Bin, next to your clock.</text>
+
+  <rect y="344" width="1280" height="56" fill="#0a151f"/>
+  <path d="m1010 377 8-8 8 8" fill="none" stroke="#f4f1e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1044" y="350" width="44" height="44" rx="6" fill="#26394a"/>
+  <g transform="translate(1050 356) scale(.25)">
+    <rect x="50" y="14" width="28" height="16" rx="5" fill="none" stroke="#f4f1e8" stroke-width="9"/>
+    <rect x="20" y="28" width="88" height="15" rx="5" fill="#f4f1e8"/>
+    <path d="M29 51h70l-7 64H36z" fill="#f4f1e8"/>
+    <path d="m32 98 62-32-2 20-56 29z" fill="#ff6b2c"/>
+  </g>
+  <text x="1180" y="379" font-size="19" fill="#f4f1e8" text-anchor="middle">12:00</text>
+</svg>
