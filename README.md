@@ -6,7 +6,7 @@
 
 A small Windows utility that puts the Recycle Bin in the system tray, so you can check it, open it and empty it without going to the desktop. It can also empty the bin on a schedule.
 
-It's a single `.exe` of about 260 KB with nothing to install, and uses around 5 MB of memory.
+It's a single `.exe` of about 280 KB with nothing to install, and uses around 5 MB of memory.
 
 ## Features
 
@@ -16,6 +16,7 @@ It's a single `.exe` of about 260 KB with nothing to install, and uses around 5 
 - **Empty from the menu**, with the usual Windows confirmation.
 - **Auto clear:** empties the bin every so many hours, days or weeks. Off by default.
 - **Start with Windows:** a tick box in the menu. Off by default.
+- **Help and about:** quick instructions and the version number, in the menu.
 
 ## Auto clear
 
@@ -31,6 +32,14 @@ Right-click the icon, choose **Auto clear**, tick the box and pick an interval f
 - If a clear fails, it tries again after 10 minutes.
 - Missing or damaged settings turn auto clear off.
 
+## Download
+
+Get `RecycleBinTray.exe` from the [latest release](../../releases/latest), put it in a folder where it can stay, and run it. It needs 64-bit Windows 10 or later.
+
+The `.exe` isn't code-signed, so Windows may show a "Windows protected your PC" warning the first time. If you'd rather not trust a download, build it yourself as described below.
+
+Look for the bin near the clock. Windows usually hides new icons behind the `^` arrow; drag the bin onto the taskbar to keep it in view.
+
 ## Build it
 
 You need [Rust](https://rustup.rs) with the MSVC toolchain, and the Visual Studio C++ build tools.
@@ -40,8 +49,6 @@ build.cmd
 ```
 
 This runs the tests, builds the release version and puts `RecycleBinTray.exe` in the project folder. If the app is already running, exit it from its menu first.
-
-Run the `.exe` and look for the bin near the clock. Windows usually hides new icons behind the `^` arrow; drag the bin onto the taskbar to keep it in view.
 
 ## Uninstall
 
@@ -57,7 +64,9 @@ Run the `.exe` and look for the bin near the clock. Windows usually hides new ic
 | `src/bin.rs` | Reads, opens and empties the Recycle Bin |
 | `src/schedule.rs` | Auto clear timing and display text, with unit tests |
 | `src/dialog.rs` | Auto clear settings window |
+| `src/about.rs` | Help and about window |
 | `src/settings.rs` | Registry settings and the startup entry |
+| `build.rs` | Embeds the icon, version details and manifest |
 
 It calls the Windows API directly through [`windows-sys`](https://crates.io/crates/windows-sys), its only direct dependency.
 

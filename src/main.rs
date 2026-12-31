@@ -1,6 +1,7 @@
 #![cfg_attr(not(test), windows_subsystem = "windows")]
 //! Recycle Bin in the system tray, with an optional scheduled auto clear.
 
+mod about;
 mod bin;
 mod dialog;
 mod schedule;
@@ -28,6 +29,7 @@ const CMD_EMPTY: usize = 2;
 const CMD_AUTO: usize = 3;
 const CMD_STARTUP: usize = 4;
 const CMD_EXIT: usize = 5;
+const CMD_ABOUT: usize = 6;
 
 pub fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().chain([0]).collect()
@@ -53,6 +55,7 @@ struct App {
     icon_added: Cell<bool>,
     emptying: Cell<bool>,
     dialog_open: Cell<bool>,
+    about_open: Cell<bool>,
     retry_at: Cell<u64>,
 }
 
@@ -159,6 +162,7 @@ impl App {
             add(CMD_AUTO, &s.menu_text(), checked(s.enabled) | if self.dialog_open.get() { MF_GRAYED } else { 0 });
             add(CMD_STARTUP, "Start with Windows", checked(settings::startup_enabled()));
             line();
+            add(CMD_ABOUT, "Help and about...", if self.about_open.get() { MF_GRAYED } else { 0 });
             add(CMD_EXIT, "Exit", 0);
             SetMenuDefaultItem(menu, CMD_OPEN as u32, 0);
 
@@ -184,6 +188,12 @@ impl App {
             CMD_STARTUP => {
                 if let Err(e) = settings::set_startup(!settings::startup_enabled()) {
                     error_box(null_mut(), &format!("The startup setting could not be changed.\n\n{e}"));
+                }
+            }
+            CMD_ABOUT => {
+                if !self.about_open.replace(true) {
+                    about::show();
+                    self.about_open.set(false);
                 }
             }
             CMD_EXIT => unsafe {
@@ -238,6 +248,7 @@ fn main() {
         let mut wc: WNDCLASSW = std::mem::zeroed();
         wc.lpfnWndProc = Some(wndproc);
         wc.hInstance = instance;
+        wc.hIcon = LoadIconW(instance, about::APP_ICON as *const u16);
         wc.lpszClassName = class.as_ptr();
         RegisterClassW(&wc);
         // A hidden normal window: message-only windows don't hear about Explorer restarts.
@@ -258,6 +269,7 @@ fn main() {
                 icon_added: Cell::new(false),
                 emptying: Cell::new(false),
                 dialog_open: Cell::new(false),
+                about_open: Cell::new(false),
                 retry_at: Cell::new(0),
             });
             app.refresh();
